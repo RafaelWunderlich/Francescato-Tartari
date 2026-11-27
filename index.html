@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francescato &amp; Tartari Advogados | Criciúma – SC</title>
+  <meta name="description" content="Francescato &amp; Tartari Advogados — escritório de advocacia em Criciúma-SC. Direito civil, empresarial e trabalhista com excelência e comprometimento." />
+  <meta property="og:title" content="Francescato &amp; Tartari Advogados" />
+  <meta property="og:description" content="Advocacia com excelência em Criciúma-SC. Direito civil, empresarial e trabalhista." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://francescatotartari.adv.br/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════ */
+    :root {
+      --navy:        #1E3A8A;
+      --navy-dark:   #122566;
+      --navy-light:  #2d52b8;
+      --ice:         #F8FAFC;
+      --ice-dim:     #e8eef5;
+      --gold:        #c9a96e;
+      --gold-light:  #e0c99a;
+      --bg:          #0b1120;
+      --bg-mid:      #111827;
+      --bg-card:     #161f35;
+      --text-main:   #F8FAFC;
+      --text-muted:  #94a3b8;
+      --text-dim:    #64748b;
+      --radius:      0.75rem;
+      --radius-lg:   1.25rem;
+      --transition:  0.4s cubic-bezier(0.25,0.8,0.25,1);
+    }
+
+    /* ═══════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ═══════════════════════════════
+       TYPOGRAPHY SCALE
+    ═══════════════════════════════ */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.1; }
+
+    .display {
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+    }
+
+    .headline {
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .subhead {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .body-text {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════
+       SCROLL REVEAL (IntersectionObserver)
+    ═══════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.25,0.8,0.25,1), transform 0.7s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3 { transition-delay: 0.35s; }
+    .reveal.delay-4 { transition-delay: 0.5s; }
+    .reveal.delay-5 { transition-delay: 0.65s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.delay-2 { transition-delay: 0.2s; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════
+       NAVBAR
+    ═══════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition), backdrop-filter var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .nav-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ice);
+    }
+
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--ice); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--ice) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background var(--transition), transform 0.2s ease !important;
+      letter-spacing: 0.08em !important;
+    }
+    .nav-cta:hover { background: var(--navy-light) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ice);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--ice);
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      background: none;
+      border: none;
+      color: var(--ice);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      object-position: center 30%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11,17,32,0.25) 0%,
+        rgba(11,17,32,0.4) 50%,
+        rgba(11,17,32,0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5vw 7rem;
+      max-width: 1200px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow-line {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: var(--ice);
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      font-weight: 400;
+      color: rgba(248,250,252,0.7);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--navy);
+      color: var(--ice);
+      padding: 1rem 2.2rem;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: background var(--transition), transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(30,58,138,0.5);
+    }
+    .btn-primary svg { transition: transform 0.3s ease; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(248,250,252,0.65);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+    .btn-ghost:hover { color: var(--ice); border-bottom-color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 5vw;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    .hero-scroll-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-next-peek {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+      z-index: 2;
+    }
+
+    /* ═══════════════════════════════
+       SECTION BASE
+    ═══════════════════════════════ */
+    section { position: relative; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+
+    .section-padding { padding-top: 7rem; padding-bottom: 7rem; }
+
+    .divider {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ═══════════════════════════════
+       AREAS — EDITORIAL GRID
+    ═══════════════════════════════ */
+    #areas {
+      background: var(--bg-mid);
+    }
+
+    .areas-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 5rem;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .area-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      cursor: default;
+    }
+
+    .area-card-img {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.7s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .area-card:hover .area-card-img { transform: scale(1.06); }
+
+    .area-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(11,17,32,0.95) 100%);
+      z-index: 1;
+    }
+
+    .area-card-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.75rem;
+      z-index: 2;
+    }
+
+    .area-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .area-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-weight: 600;
+      color: var(--ice);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .area-card-desc {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: rgba(248,250,252,0.6);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .area-card:hover .area-card-desc { max-height: 5rem; opacity: 1; }
+
+    .area-card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 1rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+    }
+    .area-card:hover .area-card-arrow { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════
+       SOBRE — AboutSection3 adaptation
+       VerticalCutReveal + TimelineContent
+    ═══════════════════════════════ */
+    #sobre { background: var(--bg); }
+
+    /* ── AboutSection3 wrapper ── */
+    .about3-wrap {
+      background: transparent;
+    }
+
+    /* Header row */
+    .about3-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .about3-who {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .about3-who-spin {
+      color: var(--gold);
+      animation: spin 3s linear infinite;
+      font-size: 1.1rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .about3-socials {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .about3-social-btn {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), border-color var(--transition), transform 0.2s;
+      color: var(--text-muted);
+    }
+    .about3-social-btn:hover {
+      background: rgba(30,58,138,0.3);
+      border-color: var(--navy-light);
+      transform: translateY(-2px);
+      color: var(--ice);
+    }
+
+    /* SVG clip image */
+    .about3-figure {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .about3-figure svg { width: 100%; height: auto; display: block; }
+
+    /* Stats strip */
+    .about3-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 2.5rem;
+    }
+
+    .about3-stat-left {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about3-stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .about3-stat-pill .num { color: var(--gold); font-weight: 700; }
+    .about3-stat-pill .lbl { color: var(--text-muted); }
+
+    .about3-stat-sep { color: rgba(255,255,255,0.15); }
+
+    .about3-stat-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+    }
+
+    .about3-big-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .about3-big-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about3-big-stat .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .about3-small-stat {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .about3-small-stat .num { color: var(--gold); font-weight: 700; }
+
+    /* Main content grid */
+    .about3-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* VerticalCutReveal vanilla */
+    .vcr-container {
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .vcr-word {
+      display: inline-flex;
+      overflow: hidden;
+      margin-right: 0.3em;
+    }
+
+    .vcr-char {
+      display: inline-block;
+      transform: translateY(110%);
+      opacity: 0;
+    }
+
+    .vcr-char.revealed {
+      animation: vcrReveal 0.55s cubic-bezier(0.25,1,0.5,1) forwards;
+    }
+
+    @keyframes vcrReveal {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .about3-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      color: var(--ice);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .about3-body-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about3-body-cols p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    .about3-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .about3-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .about3-brand-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .about3-cta-label {
+      font-size: 0.82rem;
+      color: var(--ice);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Stats grid (kept from original) */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-image-wrap { position: relative; }
+
+    .sobre-image-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+    }
+
+    .sobre-image-accent {
+      position: absolute;
+      bottom: -2.5rem;
+      right: -2.5rem;
+      width: 55%;
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 4px solid var(--bg);
+    }
+
+    .sobre-badge {
+      position: absolute;
+      top: 2rem;
+      left: -1.5rem;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sobre-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .sobre-badge-text {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(248,250,252,0.65);
+      text-align: center;
+    }
+
+    .sobre-content { }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 0.4rem;
+    }
+
+    /* Responsive about3 */
+    @media (max-width: 768px) {
+      .about3-main { grid-template-columns: 1fr; }
+      .about3-body-cols { grid-template-columns: 1fr; gap: 1rem; }
+      .about3-right-col { align-items: flex-start; text-align: left; }
+      .about3-stat-right { align-items: flex-start; }
+      .about3-header { flex-wrap: wrap; gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .about3-socials { gap: 0.4rem; }
+      .about3-social-btn { width: 1.6rem; height: 1.6rem; }
+    }
+
+    /* ═══════════════════════════════
+       GALERIA
+    ═══════════════════════════════ */
+    #galeria { background: var(--bg-mid); overflow: hidden; }
+
+    .galeria-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .galeria-track-wrap {
+      overflow: hidden;
+      position: relative;
+      margin: 0 -5vw;
+    }
+
+    .galeria-track-wrap::before,
+    .galeria-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 15vw;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .galeria-track-wrap::before { left: 0; background: linear-gradient(to right, var(--bg-mid), transparent); }
+    .galeria-track-wrap::after  { right: 0; background: linear-gradient(to left, var(--bg-mid), transparent); }
+
+    .galeria-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: galleryScroll 30s linear infinite;
+      width: max-content;
+    }
+    .galeria-track:hover { animation-play-state: paused; }
+
+    @keyframes galleryScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .galeria-item {
+      flex-shrink: 0;
+      width: clamp(260px, 22vw, 360px);
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+
+    .galeria-item img { transition: transform 0.6s ease; }
+    .galeria-item:hover img { transform: scale(1.05); }
+
+    /* ═══════════════════════════════
+       CONTATO
+    ═══════════════════════════════ */
+    #contato { background: var(--bg); }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contato-info {}
+
+    .contato-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .contato-address-icon {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(30,58,138,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .contato-address p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .contato-address strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    /* FORM */
+    .form-wrap {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--ice);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      color: var(--ice);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--navy-light);
+      background: rgba(30,58,138,0.08);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-dim); }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-color: rgba(255,255,255,0.04);
+    }
+
+    .form-select option { background: var(--bg-mid); color: var(--ice); }
+
+    .form-error {
+      display: none;
+      font-size: 0.72rem;
+      color: #f87171;
+      margin-top: 0.4rem;
+    }
+
+    .form-input.invalid,
+    .form-select.invalid,
+    .form-textarea.invalid { border-color: #f87171; }
+
+    .form-input.invalid + .form-error,
+    .form-select.invalid + .form-error,
+    .form-textarea.invalid + .form-error { display: block; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--navy);
+      color: var(--ice);
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: background var(--transition), transform 0.2s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .btn-submit:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(30,58,138,0.4);
+    }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      background: var(--bg-mid);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 4rem 5vw 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ice);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--text-dim);
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--ice); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .footer-oab {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 1024px) {
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .sobre-grid { gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-top > div:first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 1.2rem 1.5rem; }
+      .navbar.scrolled { padding: 0.9rem 1.5rem; }
+      .hero-content { padding: 0 1.5rem 5rem; }
+      .areas-header { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .area-card { aspect-ratio: 16/9; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-image-accent { right: 1rem; bottom: -2rem; width: 45%; }
+      .sobre-badge { left: 0.5rem; }
+      .contato-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .section-padding { padding-top: 5rem; padding-bottom: 5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .hero-cta-group { flex-direction: column; align-items: flex-start; }
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .form-wrap { padding: 1.75rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 360px) {
+      .navbar { padding: 1rem 1.2rem; }
+      .hero-content { padding: 0 1.2rem 4rem; }
+      .section-inner { padding: 0 1.2rem; }
+      .section-padding { padding-top: 4rem; padding-bottom: 4rem; }
+    }
+
+    /* ═══════════════════════════════
+       GOLD RULE ORNAMENT
+    ═══════════════════════════════ */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .ornament-line { flex: 1; height: 1px; background: rgba(201,169,110,0.25); max-width: 3rem; }
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .form-success svg { margin: 0 auto 1rem; color: #4ade80; }
+    .form-success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--ice); margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════
+     NAVBAR
+══════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+  <a href="#inicio" class="nav-logo" aria-label="Francescato & Tartari Advogados – início">
+    <span class="nav-logo-name">Francescato &amp; Tartari</span>
+    <span class="nav-logo-sub">Advogados</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#contato" class="nav-cta">Entrar em contato</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu mobile">
+  <button class="mobile-close" id="mobile-close" aria-label="Fechar menu">✕</button>
+  <a href="#inicio" class="mobile-link">Início</a>
+  <a href="#areas" class="mobile-link">Áreas</a>
+  <a href="#sobre" class="mobile-link">Sobre</a>
+  <a href="#galeria" class="mobile-link">Galeria</a>
+  <a href="#contato" class="mobile-link">Contato</a>
+</div>
+
+
+<!-- ══════════════════════════
+     HERO
+══════════════════════════ -->
+<section id="inicio" class="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <img
+      src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1800&q=85&auto=format&fit=crop"
+      alt="Sala de reuniões de escritório de advocacia com mesa de madeira e cadeiras executivas"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">
+      <span class="hero-eyebrow-line" aria-hidden="true"></span>
+      <span class="label">Criciúma · SC · Desde 2010</span>
+    </div>
+
+    <h1 class="hero-title reveal delay-1">
+      Sua causa<br>merece <em>excelência.</em>
+    </h1>
+
+    <p class="hero-subtitle reveal delay-2">
+      Advocacia estratégica e comprometida.<br>
+      Soluções jurídicas com clareza e resultado.
+    </p>
+
+    <div class="hero-cta-group reveal delay-3">
+      <a href="#contato" class="btn-primary" aria-label="Entrar em contato com o escritório">
+        Entrar em contato
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#areas" class="btn-ghost" aria-label="Ver áreas de atuação">
+        Nossas áreas
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="hero-scroll-label">Rolar</span>
+    <span class="hero-scroll-line"></span>
+  </div>
+
+  <div class="hero-next-peek" aria-hidden="true"></div>
+</section>
+
+
+<!-- ══════════════════════════
+     ÁREAS DE ATUAÇÃO
+══════════════════════════ -->
+<section id="areas" class="section-padding">
+  <div class="section-inner">
+
+    <div class="areas-header">
+      <div>
+        <div class="ornament reveal">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond"></span>
+        </div>
+        <p class="label reveal delay-1">Áreas de Atuação</p>
+        <h2 class="headline reveal delay-2" style="color: var(--ice); margin-top: 1rem;">
+          Onde atuamos com precisão
+        </h2>
+      </div>
+      <div>
+        <p class="body-text reveal delay-3" style="padding-top: 0.5rem;">
+          Cada área exige domínio técnico e dedicação. Escolhemos atuar com profundidade em campos onde podemos oferecer resultado concreto.
+        </p>
+      </div>
+    </div>
+
+    <div class="areas-grid">
+
+      <!-- Card 1 — Direito Civil -->
+      <article class="area-card reveal delay-1">
+        <div class="area-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=800&q=80&auto=format&fit=crop"
+            alt="Advogado consultando documentos de contrato civil"
+            loading="lazy"
+          />
+        </div>
+        <div class="area-card-overlay" aria-hidden="true"></div>
+        <div class="area-card-body">
+          <p class="area-card-num">01</p>
+          <h3 class="area-card-title">Direito Civil</h3>
+          <p class="area-card-desc">Contratos, responsabilidade civil, família e sucessões. Proteção jurídica para pessoas e patrimônios.</p>
+          <a href="#contato" class="area-card-arrow" aria-label="Consultar sobre Direito Civil">
+            Consultar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 — Direito Empresarial -->
+      <article class="area-card reveal delay-2">
+        <div class="area-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            alt="Reunião empresarial com advogados e executivos discutindo contrato"
+            loading="lazy"
+          />
+        </div>
+        <div class="area-card-overlay" aria-hidden="true"></div>
+        <div class="area-card-body">
+          <p class="area-card-num">02</p>
+          <h3 class="area-card-title">Direito Empresarial</h3>
+          <p class="area-card-desc">Constituição de empresas, societário, contratos comerciais e compliance. Segurança jurídica para o seu negócio.</p>
+          <a href="#contato" class="area-card-arrow" aria-label="Consultar sobre Direito Empresarial">
+            Consultar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 — Direito Trabalhista -->
+      <article class="area-card reveal delay-3">
+        <div class="area-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1521791055366-0d553381bf82?w=800&q=80&auto=format&fit=crop"
+            alt="Advogada trabalhista em reunião de mediação com cliente"
+            loading="lazy"
+          />
+        </div>
+        <div class="area-card-overlay" aria-hidden="true"></div>
+        <div class="area-card-body">
+          <p class="area-card-num">03</p>
+          <h3 class="area-card-title">Direito Trabalhista</h3>
+          <p class="area-card-desc">Defesa de empregados e empregadores. Reclamatórias, negociações coletivas e conformidade com a CLT.</p>
+          <a href="#contato" class="area-card-arrow" aria-label="Consultar sobre Direito Trabalhista">
+            Consultar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /areas-grid -->
+  </div>
+</section>
+
+
+<!-- ══════════════════════════
+     SOBRE — AboutSection3
+══════════════════════════ -->
+<section id="sobre" class="section-padding">
+  <div class="section-inner">
+
+    <!-- Section label -->
+    <div class="ornament reveal" style="margin-bottom:0.5rem;">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond"></span>
+    </div>
+    <p class="label reveal delay-1" style="margin-bottom: 3rem;">Sobre o escritório</p>
+
+    <!-- AboutSection3 container -->
+    <div class="about3-wrap reveal delay-2" id="about3">
+
+      <!-- Header: WHO + socials -->
+      <div class="about3-header">
+        <div class="about3-who">
+          <span class="about3-who-spin" aria-hidden="true">✱</span>
+          <span>O ESCRITÓRIO</span>
+        </div>
+        <div class="about3-socials" aria-label="Redes sociais">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="about3-social-btn" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="about3-social-btn" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="about3-social-btn" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- SVG clip-path image (VerticalCutReveal figure equivalent) -->
+      <figure class="about3-figure" aria-label="Imagem do escritório de advocacia">
+        <svg
+          width="100%"
+          height="auto"
+          viewBox="0 0 1000 400"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          role="img"
+          aria-label="Advogados em escritório jurídico sofisticado"
+        >
+          <defs>
+            <clipPath id="about3-clip" clipPathUnits="userSpaceOnUse">
+              <!-- Adapted from the original SVG path scaled to 1000x400 -->
+              <path d="
+                M99.8 400 H422 H749.8
+                C767.1 400 774.2 384.7 775.6 377.1 V322.9
+                C777.1 297.5 791.8 292.8 799.1 293.6
+                H969.8
+                C996.3 292.1 1000.9 277.3 999.9 270.1
+                V28.0
+                C999.9 10.2 985.0 1.9 977.6 0
+                H902.5
+                C854.9 0 890.4 55.4 850.2 55.4
+                H20.4
+                C4.1 56.9 0 72.2 0 79.6
+                V164.3
+                C0 179.6 13.6 186.4 20.4 187.9
+                H52.3
+                C69.6 188.4 73.6 199.1 73.4 204.5
+                V366.2
+                C72.4 393.2 90.6 400 99.8 400 Z
+              "/>
+            </clipPath>
+          </defs>
+          <image
+            clip-path="url(#about3-clip)"
+            preserveAspectRatio="xMidYMid slice"
+            width="1000"
+            height="400"
+            href="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1400&q=85&auto=format&fit=crop"
+          />
+        </svg>
+      </figure>
+
+      <!-- Stats strip -->
+      <div class="about3-stats-strip">
+        <div class="about3-stat-left">
+          <div class="about3-stat-pill">
+            <span class="num">10+</span>
+            <span class="lbl">anos de experiência</span>
+            <span class="about3-stat-sep" aria-hidden="true">|</span>
+          </div>
+          <div class="about3-stat-pill">
+            <span class="num">500+</span>
+            <span class="lbl">clientes atendidos</span>
+          </div>
+        </div>
+        <div class="about3-stat-right">
+          <div class="about3-big-stat">
+            <span class="num">97%</span>
+            <span class="lbl">satisfação</span>
+          </div>
+          <div class="about3-small-stat">
+            <span class="num">30%</span> maior agilidade com atendimento personalizado
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content: title + 2-col text + right CTA -->
+      <div class="about3-main">
+        <div>
+          <!-- VerticalCutReveal title -->
+          <h2
+            class="about3-title"
+            id="vcr-title"
+            aria-label="Comprometimento que transforma sua causa."
+          >
+            <!-- JS will split this into words/chars -->
+            <span class="vcr-container" aria-hidden="true"></span>
+            <noscript>Comprometimento que transforma sua causa.</noscript>
+          </h2>
+
+          <div class="about3-body-cols reveal delay-3">
+            <p>
+              Francescato &amp; Tartari nasceu da convicção de que advocacia séria deve ser acessível e transparente. Atendemos pessoas e empresas com igual dedicação.
+            </p>
+            <p>
+              Cada causa tem uma história. Nossa equipe une rigor técnico à sensibilidade humana para apresentar soluções que realmente funcionam.
+            </p>
+          </div>
+        </div>
+
+        <div class="about3-right-col reveal delay-4">
+          <div class="about3-brand-name">F &amp; T</div>
+          <div class="about3-brand-role">Francescato &amp; Tartari · Advogados</div>
+
+          <p class="about3-cta-label">
+            Pronto para resolver sua situação jurídica?
+          </p>
+
+          <a href="#contato" class="btn-primary" aria-label="Entrar em contato com o escritório">
+            Falar com um advogado
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /about3-wrap -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════
+     GALERIA (auto-scroll)
+══════════════════════════ -->
+<section id="galeria" class="section-padding">
+  <div class="section-inner">
+    <div class="galeria-header">
+      <div class="ornament reveal" style="justify-content: center;">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="label reveal delay-1" style="text-align:center;">Galeria</p>
+      <h2 class="headline reveal delay-2" style="color: var(--ice); margin-top: 1rem; text-align: center;">
+        Nosso ambiente
+      </h2>
+    </div>
+  </div>
+
+  <div class="galeria-track-wrap" aria-label="Galeria de fotos do escritório" role="region">
+    <div class="galeria-track" aria-hidden="true">
+
+      <!-- 6 imagens únicas duplicadas para loop infinito -->
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&auto=format&fit=crop" alt="Interior elegante de escritório de advocacia com decoração sóbria" loading="lazy" />
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1593538312308-d4c29d8dc7f1?w=600&q=80&auto=format&fit=crop" alt="Advogado lendo código civil em sala de estudos" loading="lazy" />
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop" alt="Advogada brasileira em reunião com cliente em escritório moderno" loading="lazy" />
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80&auto=format&fit=crop" alt="Reunião de equipe jurídica discutindo estratégia processual" loading="lazy" />
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80&auto=format&fit=crop" alt="Documentos jurídicos e contratos sobre mesa de advogado" loading="lazy" />
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80&auto=format&fit=crop" alt="Profissional jurídico em traje formal em escritório sofisticado" loading="lazy" />
+      </div>
+
+      <!-- Duplicadas para loop -->
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1593538312308-d4c29d8dc7f1?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+      <div class="galeria-item" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════
+     CONTATO
+══════════════════════════ -->
+<section id="contato" class="section-padding">
+  <div class="section-inner">
+
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <div class="ornament reveal" style="justify-content: center;">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="label reveal delay-1" style="text-align:center;">Fale conosco</p>
+      <h2 class="headline reveal delay-2" style="color: var(--ice); margin-top: 1rem;">
+        Vamos conversar.
+      </h2>
+      <p class="body-text reveal delay-3" style="max-width: 500px; margin: 1rem auto 0;">
+        Preencha o formulário e entraremos em contato em até 24 horas úteis.
+      </p>
+    </div>
+
+    <div class="contato-grid">
+
+      <!-- Info -->
+      <div class="contato-info reveal-left">
+        <div class="ornament">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond"></span>
+        </div>
+        <h3 class="subhead serif" style="color: var(--ice); margin-bottom: 0.6rem;">
+          Francescato &amp; Tartari Advogados
+        </h3>
+        <p class="body-text" style="margin-bottom: 2rem;">
+          Estamos prontos para ouvir seu caso e apresentar as melhores opções jurídicas disponíveis.
+        </p>
+
+        <div class="contato-address">
+          <div class="contato-address-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Endereço</strong>
+            <p>R. Cel. Pedro Benedet, 46 – Sala 213<br>Centro, Criciúma – SC<br>CEP 88801-250</p>
+          </div>
+        </div>
+
+        <!-- Mapa estático -->
+        <div style="margin-top: 2rem; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,0.06);">
+          <iframe
+            title="Localização Francescato & Tartari Advogados"
+            src="https://maps.google.com/maps?q=R.+Cel.+Pedro+Benedet,+46,+Criciuma,+SC&output=embed&z=16"
+            width="100%"
+            height="100%"
+            style="border:0; display:block;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label="Mapa com localização do escritório"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="form-wrap reveal-right">
+        <h3 class="form-title">Consulta gratuita</h3>
+
+        <form id="contact-form" novalidate aria-label="Formulário de contato">
+
+          <div class="form-group">
+            <label for="nome" class="form-label">Nome completo</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              class="form-input"
+              placeholder="Seu nome"
+              required
+              autocomplete="name"
+              aria-required="true"
+            />
+            <span class="form-error" role="alert">Por favor, informe seu nome.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="seu@email.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            />
+            <span class="form-error" role="alert">Informe um e-mail válido.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="area" class="form-label">Área de interesse</label>
+            <select id="area" name="area" class="form-select" required aria-required="true">
+              <option value="" disabled selected>Selecione a área</option>
+              <option value="civil">Direito Civil</option>
+              <option value="empresarial">Direito Empresarial</option>
+              <option value="trabalhista">Direito Trabalhista</option>
+              <option value="outro">Outra área</option>
+            </select>
+            <span class="form-error" role="alert">Selecione a área de interesse.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem" class="form-label">Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              class="form-textarea"
+              placeholder="Descreva brevemente seu caso..."
+              required
+              aria-required="true"
+              rows="4"
+            ></textarea>
+            <span class="form-error" role="alert">Por favor, descreva seu caso.</span>
+          </div>
+
+          <button type="submit" class="btn-submit" aria-label="Enviar mensagem de contato">
+            Enviar mensagem
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+        </form>
+
+        <div class="form-success" id="form-success" aria-live="polite" role="status">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <h4>Mensagem enviada!</h4>
+          <p>Entraremos em contato em até 24 horas úteis.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════
+     FOOTER
+══════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div>
+        <div class="footer-brand-name">Francescato &amp; Tartari</div>
+        <div class="footer-brand-tag">Advogados</div>
+        <p class="footer-brand-desc">
+          Advocacia estratégica e comprometida com o resultado. Sua causa merece atenção, técnica e dedicação.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Navegação</p>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#areas">Áreas de Atuação</a></li>
+          <li><a href="#sobre">Sobre o Escritório</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Áreas</p>
+        <ul class="footer-links">
+          <li><a href="#contato">Direito Civil</a></li>
+          <li><a href="#contato">Direito Empresarial</a></li>
+          <li><a href="#contato">Direito Trabalhista</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2025 Francescato &amp; Tartari Advogados. Todos os direitos reservados.
+      </p>
+      <p class="footer-oab">
+        Inscrito na OAB/SC — Publicidade em conformidade com o Código de Ética da OAB.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════
+     JAVASCRIPT
+══════════════════════════ -->
+<script>
+  'use strict';
+
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Mobile menu ── */
+  const hamburger    = document.getElementById('hamburger');
+  const mobileMenu   = document.getElementById('mobile-menu');
+  const mobileClose  = document.getElementById('mobile-close');
+  const mobileLinks  = document.querySelectorAll('.mobile-link');
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hamburger.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  hamburger.addEventListener('click', openMenu);
+  mobileClose.addEventListener('click', closeMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  } else {
+    // Fallback: show all
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
+
+  /* ── Form validation ── */
+  const form      = document.getElementById('contact-form');
+  const success   = document.getElementById('form-success');
+
+  function validateField(field) {
+    const isValid = field.checkValidity();
+    field.classList.toggle('invalid', !isValid);
+    return isValid;
+  }
+
+  // Validate on blur
+  form.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(field => {
+    field.addEventListener('blur', () => validateField(field));
+    field.addEventListener('input', () => {
+      if (field.classList.contains('invalid')) validateField(field);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(field => {
+      if (!validateField(field)) valid = false;
+    });
+    if (!valid) return;
+
+    /* Simulate send — show success state */
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+
+  /* ── VerticalCutReveal (AboutSection3 equivalent) ── */
+  (function () {
+    const title = 'Comprometimento que transforma sua causa.';
+    const container = document.querySelector('.vcr-container');
+    if (!container) return;
+
+    const words = title.split(' ');
+    const staggerBase = 0.1; // seconds per word
+    const springDelay = 0.6; // initial delay before start (simulates Framer spring delay:3 → triggered by scroll)
+
+    words.forEach((word, wi) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'vcr-word';
+      wordSpan.setAttribute('aria-hidden', 'true');
+
+      // Split into characters (basic Unicode support)
+      const chars = Array.from(word);
+      chars.forEach((ch, ci) => {
+        const charSpan = document.createElement('span');
+        charSpan.className = 'vcr-char';
+        charSpan.textContent = ch;
+        charSpan.dataset.delay = (springDelay + wi * staggerBase + ci * 0.025).toFixed(3);
+        wordSpan.appendChild(charSpan);
+      });
+
+      container.appendChild(wordSpan);
+
+      // Add space between words (not after last)
+      if (wi < words.length - 1) {
+        const space = document.createElement('span');
+        space.style.cssText = 'display:inline-block;width:0.3em;';
+        space.setAttribute('aria-hidden', 'true');
+        container.appendChild(space);
+      }
+    });
+
+    // Trigger when section scrolls into view
+    const section = document.getElementById('sobre');
+    let vcrTriggered = false;
+
+    function triggerVCR() {
+      if (vcrTriggered) return;
+      vcrTriggered = true;
+      const chars = container.querySelectorAll('.vcr-char');
+      chars.forEach(ch => {
+        const delay = parseFloat(ch.dataset.delay) || 0;
+        setTimeout(() => {
+          ch.classList.add('revealed');
+        }, delay * 1000);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          triggerVCR();
+          obs.disconnect();
+        }
+      }, { threshold: 0.2 });
+      if (section) obs.observe(section);
+    } else {
+      triggerVCR();
+    }
+  })();
+
+  /* ── Animated counters for stats ── */
+  function animateCounter(el, target, duration) {
+    const isPercent = target.toString().includes('%');
+    const isPlus    = target.toString().includes('+');
+    const num = parseInt(target.replace(/\D/g, ''), 10);
+    let start = null;
+
+    function step(ts) {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease out cubic
+      const current = Math.floor(eased * num);
+      el.textContent = current + (isPlus ? '+' : '') + (isPercent ? '%' : '');
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Observe stats strip
+  if ('IntersectionObserver' in window) {
+    const statsObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('.stat-num, .about3-big-stat .num').forEach(el => {
+          const val = el.textContent.trim();
+          animateCounter(el, val, 1500);
+        });
+        statsObs.disconnect();
+      }
+    }, { threshold: 0.3 });
+    const statsEl = document.querySelector('.about3-stats-strip');
+    if (statsEl) statsObs.observe(statsEl);
+  }
+
+  const sections  = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--ice)'
+        : 'var(--text-muted)';
+    });
+  }, { passive: true });
+
+  /* ── Smooth anchor for all hash links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
